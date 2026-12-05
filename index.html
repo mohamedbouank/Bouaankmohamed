@@ -1,14 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>واش مقلقا؟</title>
+    <title>واش نزهة مقلقة؟</title>
+
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             display: flex;
-            flex-direction: column; 
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             min-height: 100vh;
@@ -78,15 +80,22 @@
 </head>
 
 <body>
+
 <div class="container">
+
     <div class="emoji" id="emoji">🤔</div>
-    <div id="question">واش لقفيفيشا مقلقا؟</div>
-    <div id="newQuestion" class="hidden">شنو بغيتي باش ماتبقاي مقلقا؟</div>
+
+    <div id="question">واش نزهة مقلقة؟</div>
+
+    <div id="newQuestion" class="hidden">
+        شنو بغيتي باش ماتبقايش مقلقة يا نزهة؟
+    </div>
+
     <div id="message" class="hidden"></div>
 
     <div id="initialButtons">
         <button id="buttonLa">لا 😊</button>
-        <button id="buttonAh">اه 😤</button>
+        <button id="buttonAh">آه 😤</button>
     </div>
 
     <div class="options hidden" id="options">
@@ -95,10 +104,14 @@
         <button id="buttonKhimar">🧕 الخيمار</button>
     </div>
 
-    <button id="resetBtn" class="hidden">🔄 رجع من الأول</button>
+    <button id="resetBtn" class="hidden">
+        🔄 رجعي من الأول
+    </button>
+
 </div>
 
 <script>
+
     const message = document.getElementById('message');
     const question = document.getElementById('question');
     const newQuestion = document.getElementById('newQuestion');
@@ -115,40 +128,68 @@
     }
 
     document.getElementById('buttonLa').onclick = () => {
+
         question.classList.add('hidden');
         initialButtons.classList.add('hidden');
-        showMessage('الحمد لله! نتمنى تبقي ديما فرحانة 💚 القفيفيشة', '😄');
-        buttonLa.style.display = 'none';
-        buttonAhstyle.display = 'none';
+
+        showMessage(
+            'الحمد لله! نتمنى تبقي ديما فرحانة يا نزهة 💚',
+            '😄'
+        );
+
     };
 
     document.getElementById('buttonAh').onclick = () => {
+
         question.classList.add('hidden');
         initialButtons.classList.add('hidden');
+
         newQuestion.classList.remove('hidden');
         options.classList.remove('hidden');
+
         emoji.textContent = '🤷';
+
     };
 
     document.getElementById('buttonIphone').onclick = () => {
+
         newQuestion.classList.add('hidden');
         options.classList.add('hidden');
-        showMessage('ماحشمتيش 😅 حتا نكون انا هو داك سعودي ا 📱', '😂');
+
+        showMessage(
+            'ماحشمتيش يا نزهة 😅 حتى نكون أنا هو داك السعودي 📱',
+            '😂'
+        );
+
     };
 
     document.getElementById('buttonGold').onclick = () => {
+
         newQuestion.classList.add('hidden');
         options.classList.add('hidden');
-        showMessage('حتى يهبط الثمن ونشريه لك 💰 ', '💎');
+
+        showMessage(
+            'حتى يهبط الثمن ونشريه لك يا نزهة 💰',
+            '💎'
+        );
+
     };
 
     document.getElementById('buttonKhimar').onclick = () => {
+
         newQuestion.classList.add('hidden');
         options.classList.add('hidden');
-        showMessage('هاكا نبغيك!ك 🫶', '🥰');
+
+        showMessage(
+            'هاكا نبغيك يا نزهة! 🫶',
+            '🥰'
+        );
+
     };
 
     resetBtn.onclick = () => location.reload();
+
 </script>
+
 </body>
 </html>
