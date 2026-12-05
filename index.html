@@ -2,192 +2,383 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>واش بنتي نزهة مقلقة؟</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-            background: linear-gradient(135deg, #90ee90, #32cd32);
-            color: black;
-            text-align: center;
-            padding: 20px;
-            box-sizing: border-box;
-        }
+<title>سمحي ليا يا بنتي نزهة ❤️</title>
 
-        .container {
-            background: rgba(255, 255, 255, 0.9);
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            max-width: 400px;
-            width: 100%;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        #question, #newQuestion {
-            font-size: 28px;
-            margin-bottom: 30px;
-            font-weight: bold;
-        }
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #24001f, #781747, #e84b83);
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: white;
+    overflow-x: hidden;
+    text-align: center;
+}
 
-        #message {
-            font-size: 24px;
-            margin: 20px 0;
-            padding: 15px;
-            border-radius: 10px;
-            background: rgba(144, 238, 144, 0.3);
-        }
+.container {
+    width: 100%;
+    max-width: 450px;
+    padding: 35px 25px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 30px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 40px rgba(255,100,160,.3);
+    z-index: 2;
+    animation: appear 1.2s ease;
+}
 
-        button {
-            padding: 12px 30px;
-            font-size: 18px;
-            margin: 8px;
-            cursor: pointer;
-            color: white;
-            background: linear-gradient(135deg, #4CAF50, #2E7D32);
-            border: none;
-            border-radius: 25px;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
-        button:hover {
-            transform: scale(1.05);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-        }
+h1 {
+    color: #ffd5e5;
+    font-size: 30px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px #ff5c9a;
+}
 
-        .options button {
-            display: block;
-            width: 100%;
-            margin: 10px 0;
-        }
+.heart {
+    font-size: 100px;
+    margin: 15px 0;
+    animation: beat 1s infinite;
+    filter: drop-shadow(0 0 20px #ff4d91);
+}
 
-        .hidden {
-            display: none;
-        }
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
 
-        .emoji {
-            font-size: 50px;
-            margin-bottom: 20px;
-        }
-    </style>
+p {
+    line-height: 2;
+    font-size: 18px;
+    color: #ffe7f0;
+    margin: 15px 0;
+}
+
+button {
+    border: none;
+    border-radius: 40px;
+    padding: 15px 30px;
+    margin-top: 20px;
+    font-size: 18px;
+    color: white;
+    background: linear-gradient(135deg, #ff75aa, #d4145a);
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(255,50,130,.4);
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #ff9bc4;
+}
+
+#message {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.25);
+    animation: appear 1s ease;
+}
+
+#message h2 {
+    color: #ffd1e4;
+    margin-bottom: 15px;
+}
+
+#message p {
+    font-size: 18px;
+}
+
+.floating {
+    position: fixed;
+    bottom: -50px;
+    animation: float 6s linear forwards;
+    pointer-events: none;
+    z-index: 150;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.footer {
+    color: #ffc7dc;
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+/* صفحة المفاجأة */
+
+#loveSurprise {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: linear-gradient(135deg, #300020, #9c174f, #ed6599);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 25px;
+    overflow-y: auto;
+    animation: appear 1s ease;
+}
+
+#loveSurprise .bouquet {
+    font-size: 85px;
+    animation: bouquet 2s infinite alternate;
+}
+
+@keyframes bouquet {
+    from { transform: scale(.9) rotate(-5deg); }
+    to { transform: scale(1.1) rotate(5deg); }
+}
+
+#loveSurprise h1 {
+    font-size: 32px;
+    color: #fff0f7;
+    margin: 20px 0;
+}
+
+#loveSurprise .loveHeart {
+    font-size: 110px;
+    animation: beat 1s infinite;
+    filter: drop-shadow(0 0 30px #ff4f91);
+}
+
+#loveSurprise p {
+    max-width: 450px;
+    font-size: 20px;
+    line-height: 2;
+    color: white;
+}
+
+#loveSurprise .signature {
+    color: #ffe1ed;
+    font-size: 19px;
+    margin-top: 20px;
+}
+
+#loveSurprise button {
+    margin-bottom: 20px;
+}
+
+</style>
 </head>
 
 <body>
 
-<div class="container">
+<!-- صفحة الاعتذار -->
 
-    <div class="emoji" id="emoji">🤔</div>
+<div class="container" id="mainPage">
 
-    <div id="question">واش بنتي نزهة مقلقة؟</div>
+    <h1>إلى بنتي نزهة ❤️</h1>
 
-    <div id="newQuestion" class="hidden">
-        شنو بغيتي باش ماتبقايش مقلقة يا بنتي نزهة؟
+    <div class="heart">💗</div>
+
+    <h2>نزهة، عندي ليك واحد الكلام... 🥺</h2>
+
+    <p>
+        عارف بلي راكي مقلقة مني،
+        ويمكن جرحتك بلا ما نحس...
+        ولكن والله ما كان قصدي نشوفك حزينة بسبابي.
+    </p>
+
+    <button onclick="openMessage()" id="firstBtn">
+        💌 عندي ليك رسالة
+    </button>
+
+    <div id="message">
+
+        <h2>سمحي ليا يا بنتي نزهة 🌹</h2>
+
+        <p>
+            ما بغيتش نخلي الزعل يكون بيناتنا،
+            وما بغيتش نكون سبب فدمعة من عينيك.
+
+            <br><br>
+
+            نتي إنسانة عزيزة عليا بزاف،
+            وضحكتك كتسوى عندي أكثر من ألف كلمة.
+
+            <br><br>
+
+            إلا غلطت فحقك، كنطلب منك السماح
+            من قلبي، وماشي غير بالكلام،
+            ولكن حتى بالأفعال.
+
+            <br><br>
+
+            ماشي مهم شكون عندو الحق،
+            المهم ما نخسروش الود والمحبة اللي بيناتنا.
+
+            <br><br>
+
+            ❤️ سمحي ليا يا أغلى نزهة ❤️
+        </p>
+
+        <button onclick="forgive()">
+            🥹 سمحت ليك
+        </button>
+
     </div>
 
-    <div id="message" class="hidden"></div>
-
-    <div id="initialButtons">
-        <button id="buttonLa">لا 😊</button>
-        <button id="buttonAh">آه 😤</button>
+    <div class="footer">
+        رسالة صغيرة من قلب كيتمنى يشوفك فرحانة ❤️
     </div>
 
-    <div class="options hidden" id="options">
-        <button id="buttonIphone">📱 iPhone 17</button>
-        <button id="buttonGold">💰 ذهب</button>
-        <button id="buttonKhimar">🧕 الخيمار</button>
+</div>
+
+<!-- المفاجأة الرومانسية -->
+
+<div id="loveSurprise">
+
+    <div class="bouquet">💐🌹</div>
+
+    <h1>مبروك علينا الصلح يا نزهة ❤️</h1>
+
+    <div class="loveHeart">💗</div>
+
+    <p>
+        يا بنتي نزهة الغالية...
+
+        <br><br>
+
+        اليوم بغيت نعطيك هاد الورود،
+        ولكن حتى ألف وردة ما توفيكش حقك.
+
+        <br><br>
+
+        نتي تستاهلي الفرح،
+        وتستاهلي شي حد يقدّر قلبك
+        ويحافظ على ابتسامتك.
+
+        <br><br>
+
+        بغيت كل مرة تشوفي هاد الصفحة
+        تتفكري بلي كاين واحد كيتمنى ليك
+        السعادة من كل قلبو.
+
+        <br><br>
+
+        🌹 نتي وردة وسط ألف وردة 🌹
+
+        <br><br>
+
+        ❤️ ضحكتك هي أجمل هدية عندي ❤️
+    </p>
+
+    <div class="signature">
+        بكل الحب، إلى بنتي نزهة ❤️
     </div>
 
-    <button id="resetBtn" class="hidden">
-        🔄 رجعي من الأول
+    <div style="font-size:35px; margin-top:20px;">
+        💕 🌹 💖 🌹 💕
+    </div>
+
+    <button onclick="closeSurprise()">
+        ❤️ رجعي للرسالة
     </button>
 
 </div>
 
 <script>
 
-    const message = document.getElementById('message');
-    const question = document.getElementById('question');
-    const newQuestion = document.getElementById('newQuestion');
-    const options = document.getElementById('options');
-    const emoji = document.getElementById('emoji');
-    const resetBtn = document.getElementById('resetBtn');
-    const initialButtons = document.getElementById('initialButtons');
+// القلوب المتحركة
 
-    function showMessage(text, emo) {
-        message.textContent = text;
-        message.classList.remove('hidden');
-        emoji.textContent = emo;
-        resetBtn.classList.remove('hidden');
+function createHeart() {
+
+    let heart = document.createElement("div");
+
+    heart.className = "floating";
+
+    let emojis = ["❤️", "💕", "💗", "💖", "🌹", "🥰"];
+
+    heart.innerHTML = emojis[
+        Math.floor(Math.random() * emojis.length)
+    ];
+
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.fontSize = (20 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8500);
+}
+
+// قلوب مستمرة
+
+setInterval(createHeart, 500);
+
+// فتح رسالة الاعتذار
+
+function openMessage() {
+
+    document.getElementById("message").style.display = "block";
+
+    document.getElementById("firstBtn").style.display = "none";
+
+    for(let i = 0; i < 20; i++) {
+        setTimeout(createHeart, i * 100);
     }
 
-    document.getElementById('buttonLa').onclick = () => {
+}
 
-        question.classList.add('hidden');
-        initialButtons.classList.add('hidden');
+// إظهار المفاجأة
 
-        showMessage(
-            'الحمد لله! نتمنى تبقي ديما فرحانة يا بنتي نزهة 💚',
-            '😄'
-        );
+function forgive() {
 
-    };
+    document.getElementById("mainPage").style.display = "none";
 
-    document.getElementById('buttonAh').onclick = () => {
+    document.getElementById("loveSurprise").style.display = "flex";
 
-        question.classList.add('hidden');
-        initialButtons.classList.add('hidden');
+    for(let i = 0; i < 100; i++) {
 
-        newQuestion.classList.remove('hidden');
-        options.classList.remove('hidden');
+        setTimeout(() => {
+            createHeart();
+        }, i * 70);
 
-        emoji.textContent = '🤷';
+    }
 
-    };
+}
 
-    document.getElementById('buttonIphone').onclick = () => {
+// الرجوع للرسالة
 
-        newQuestion.classList.add('hidden');
-        options.classList.add('hidden');
+function closeSurprise() {
 
-        showMessage(
-            'ماحشمتيش يا بنتي نزهة 😅 حتى نكون أنا هو داك السعودي 📱',
-            '😂'
-        );
+    document.getElementById("loveSurprise").style.display = "none";
 
-    };
+    document.getElementById("mainPage").style.display = "block";
 
-    document.getElementById('buttonGold').onclick = () => {
-
-        newQuestion.classList.add('hidden');
-        options.classList.add('hidden');
-
-        showMessage(
-            'حتى يهبط الثمن ونشريه لك يا بنتي نزهة 💰',
-            '💎'
-        );
-
-    };
-
-    document.getElementById('buttonKhimar').onclick = () => {
-
-        newQuestion.classList.add('hidden');
-        options.classList.add('hidden');
-
-        showMessage(
-            'هاكا نبغيك يا بنتي نزهة! 🫶',
-            '🥰'
-        );
-
-    };
-
-    resetBtn.onclick = () => location.reload();
+}
 
 </script>
 
